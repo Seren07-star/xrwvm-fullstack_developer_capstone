@@ -1,5 +1,6 @@
 from .models import CarMake, CarModel
 
+
 def initiate():
     car_make_data = [
         {"name": "NISSAN", "description": "Great cars. Japanese technology"},
@@ -8,7 +9,10 @@ def initiate():
         {"name": "Kia", "description": "Great cars. Korean technology"},
         {"name": "Toyota", "description": "Great cars. Japanese technology"},
     ]
-    car_make_instances = [CarMake.objects.create(name=d['name'], description=d['description']) for d in car_make_data]
+    car_make_instances = [
+        CarMake.objects.create(
+            name=d['name'],
+            description=d['description']) for d in car_make_data]
     car_model_data = [
         {"name": "Pathfinder", "type": "SUV", "year": 2023, "car_make": car_make_instances[0]},
         {"name": "Qashqai", "type": "SUV", "year": 2023, "car_make": car_make_instances[0]},
@@ -27,4 +31,8 @@ def initiate():
         {"name": "Kluger", "type": "SUV", "year": 2023, "car_make": car_make_instances[4]},
     ]
     for d in car_model_data:
-        CarModel.objects.create(name=d['name'], car_make=d['car_make'], type=d['type'], year=d['year'])
+        CarModel.objects.create(
+            name=d['name'],
+            car_make=d['car_make'],
+            type=d['type'],
+            year=d['year'])

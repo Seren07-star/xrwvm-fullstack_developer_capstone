@@ -29,7 +29,12 @@ SECRET_KEY =\
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-CSRF_TRUSTED_ORIGINS = ['https://*.cognitiveclass.ai', 'https://*.skills.network', 'https://*.codeengine.appdomain.cloud', 'http://localhost:8000', 'http://127.0.0.1:8000']
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.cognitiveclass.ai',
+    'https://*.skills.network',
+    'https://*.codeengine.appdomain.cloud',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000']
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [],
@@ -61,7 +66,16 @@ ROOT_URLCONF = 'djangoproj.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'frontend/static'), os.path.join(BASE_DIR, 'frontend/build'), os.path.join(BASE_DIR, 'frontend/build/static')],
+        'DIRS': [
+            os.path.join(
+                BASE_DIR,
+                'frontend/static'),
+            os.path.join(
+                BASE_DIR,
+                'frontend/build'),
+            os.path.join(
+                BASE_DIR,
+                'frontend/build/static')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -134,5 +148,13 @@ MEDIA_URL = '/media/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'frontend/static'), os.path.join(BASE_DIR, 'frontend/build'), os.path.join(BASE_DIR, 'frontend/build/static')]
-
+STATICFILES_DIRS = [
+    os.path.join(
+        BASE_DIR,
+        'frontend/static'),
+    os.path.join(
+        BASE_DIR,
+        'frontend/build'),
+    os.path.join(
+        BASE_DIR,
+        'frontend/build/static')]
