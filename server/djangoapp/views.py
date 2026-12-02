@@ -4,52 +4,40 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import logging
 import json
+from .models import CarMake, CarModel
+from .populate import initiate
 
 logger = logging.getLogger(__name__)
 
 @csrf_exempt
 def login_user(request):
     data = json.loads(request.body)
-    username = data['userName']
-    password = data['password']
-    user = authenticate(username=username, password=password)
-    data = {"userName": username}
+    user = authenticate(username=data['userName'], password=data['password'])
+    res = {"userName": data['userName']}
     if user is not None:
         login(request, user)
-        data = {"userName": username, "status": "Authenticated"}
-    return JsonResponse(data)
+        res = {"userName": data['userName'], "status": "Authenticated"}
+    return JsonResponse(res)
 
 def logout_request(request):
     logout(request)
-    data = {"userName": ""}
-    return JsonResponse(data)
+    return JsonResponse({"userName": ""})
 
 @csrf_exempt
 def registration(request):
     data = json.loads(request.body)
     username = data['userName']
-    password = data['password']
-    first_name = data['firstName']
-    last_name = data['lastName']
-    email = data['email']
-    username_exist = False
-    try:
-        User.objects.get(username=username)
-        username_exist = True
-    except Exception:
-        logger.debug("{} is new user".format(username))
+    if User.objects.filter(username=username).exists():
+        return JsonResponse({"userName": username, "error": "Already Registered"})
+    user = User.objects.create_user(
+        username=username, first_name=data['firstName'],
+        last_name=data['lastName'], password=data['password'], email=data['email']
+    )
+    login(request, user)
+    return JsonResponse({"userName": username, "status": "Authenticated"})
 
-    if not username_exist:
-        user = User.objects.create_user(
-            username=username,
-            first_name=first_name,
-            last_name=last_name,
-            password=password,
-            email=email
-        )
-        login(request, user)
-        data = {"userName": username, "status": "Authenticated"}
-        return JsonResponse(data)
-    else:
-        data = {"userName": username, "error": "Already Registered"}
-        return JsonResponse(data)
+def get_cars(request):
+    if CarMake.objects.filter().count() == 0:
+        initiate()
+    cars = [{"CarModel": m.name, "CarMake": m.car_make.name} for m in CarModel.objects.select_related('car_make')]
+    return JsonResponse({"CarModels": cars})
